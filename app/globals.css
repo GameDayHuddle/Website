@@ -92,6 +92,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid #4d8dff; outline-offs
 .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 38px; }
 .hero-note { display: flex; align-items: center; gap: 14px; margin-top: 34px; color: #d6deea; font-size: 17px; }
 .hero-note .icon { width: 34px; height: 34px; color: #fff; }
+/* The stores' own badges (12 Dec 2026), one height: Google's file keeps 41px of clear space round its
+   564 × 168 badge, so its link shows only the badge, at the height Apple's is drawn. */
+.store-badges { --badge-h: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+.store-badge { display: block; height: var(--badge-h); line-height: 0; border-radius: calc(var(--badge-h) * .2); }
+.store-badge img { display: block; width: auto; height: 100%; max-width: none; }
+.store-badge-google { width: calc(var(--badge-h) * 564 / 168); overflow: hidden; }
+.store-badge-google img { height: calc(var(--badge-h) * 250 / 168); margin: calc(var(--badge-h) * -41 / 168); }
 
 /* The devices — drawn on a 76-unit canvas, so 1em scales with the column. */
 .hero-visual { grid-area: visual; container-type: inline-size; position: relative; align-self: start; margin-top: 28px; margin-bottom: -64px; }
@@ -283,6 +290,7 @@ main h2 em { color: var(--orange); font-style: normal; }
 .site-footer { padding: 72px 0 32px; background: var(--navy-990); color: var(--on-navy); }
 .footer-grid { display: grid; grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); gap: 40px; }
 .footer-intro p { max-width: 22em; margin-top: 18px; line-height: 1.55; }
+.store-badges-footer { --badge-h: 40px; margin-top: 22px; gap: 12px; }
 .site-footer h3 { color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .site-footer ul { display: grid; gap: 10px; margin-top: 16px; }
 .site-footer ul a { font-size: 15.5px; overflow-wrap: anywhere; }

@@ -1,5 +1,6 @@
 import { Brand } from "./Brand";
 import { DEMO_HREF, SUPPORT_EMAIL, legalLinks, organizationLinks, platformLinks } from "./links";
+import { StoreBadges } from "./StoreBadges";
 
 export function MarketingFooter() {
   return (
@@ -8,6 +9,7 @@ export function MarketingFooter() {
         <div className="footer-intro">
           <Brand />
           <p>Registration, messaging, fundraising and in-town leagues for youth sports teams.</p>
+          <StoreBadges className="store-badges-footer" />
         </div>
         <div>
           <h3>Platform</h3>

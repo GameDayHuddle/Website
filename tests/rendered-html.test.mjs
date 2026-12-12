@@ -313,3 +313,24 @@ test("the brand files the page names are shipped, at the sizes the page draws th
   assert.deepEqual(await pngSize("apple-icon.png"), { width: 180, height: 180 });
   assert.deepEqual(await pngSize("og.png"), { width: 1200, height: 630 });
 });
+
+// 12 Dec 2026: both stores carry the app (Google Play since 21 Nov 2026, the App Store since 12 Dec
+// 2026), and Doug's "Yes add them to the website" puts both stores' own badges on the site: under the
+// hero's buttons, and in the footer every page shares.
+test("both stores' badges lead to the app's own listings, in the hero and in every page's footer", async () => {
+  const appStore = 'href="https://apps.apple.com/us/app/gameday-huddle/id6821757702"';
+  const googlePlay = 'href="https://play.google.com/store/apps/details?id=com.gamedayhuddle.app"';
+  const count = (html, needle) => html.split(needle).length - 1;
+  const home = (await page).html;
+  const demo = await (await render("/book-a-demo")).text();
+  assert.equal(count(home, appStore), 2);
+  assert.equal(count(home, googlePlay), 2);
+  assert.equal(count(demo, appStore), 1);
+  assert.equal(count(demo, googlePlay), 1);
+  assert.match(home, /alt="Download on the App Store"/);
+  assert.match(home, /alt="Get it on Google Play"/);
+  const svg = await readFile(new URL("../public/store/app-store-badge.svg", import.meta.url), "utf8");
+  assert.match(svg, /viewBox="0 0 119\.66407 40"/);
+  assert.doesNotMatch(svg, /<script|<foreignObject|\bon[a-z]+=|href=/i);
+  assert.deepEqual(await pngSize("store/google-play-badge.png"), { width: 646, height: 250 });
+});

@@ -6,6 +6,7 @@ import { APP_URL, DEMO_HREF } from "./components/links";
 import { MarketingFooter } from "./components/MarketingFooter";
 import { MarketingHeader } from "./components/MarketingHeader";
 import { sportNames } from "./components/sports";
+import { StoreBadges } from "./components/StoreBadges";
 
 export const metadata: Metadata = {
   // The layout's template adds " | GameDay Huddle".
@@ -145,6 +146,7 @@ export default function Home() {
                 <a className="button" href={DEMO_HREF}>Book a Demo <Icon name="arrow" strokeWidth={2.2} /></a>
                 <a className="button button-outline" href="#platform">Explore the Platform</a>
               </div>
+              <StoreBadges />
               <p className="hero-note"><Icon name="team" /> Built for every youth sport</p>
             </div>
             <HeroDevices />
