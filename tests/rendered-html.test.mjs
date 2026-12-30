@@ -309,6 +309,15 @@ test("the Google tag is on every page once, from the root layout, and the GA4 ID
   }
   const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
   assert.equal(layout.split("<GoogleTag />").length - 1, 1);
+  // The component is Google's own snippet: one loader, and one bootstrap that configures the
+  // container once.
+  const tag = await readFile(new URL("../app/components/GoogleTag.tsx", import.meta.url), "utf8");
+  assert.match(tag, /GOOGLE_TAG_ID = "GTM-PPFV9WSC"/);
+  assert.equal(tag.split("<Script ").length - 1, 2);
+  assert.equal(tag.split("googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}").length - 1, 1);
+  assert.match(tag, /window\.dataLayer = window\.dataLayer \|\| \[\];\s*function gtag\(\)\{dataLayer\.push\(arguments\);\}\s*gtag\('js', new Date\(\)\);\s*gtag\('config', '\$\{GOOGLE_TAG_ID\}'\);/);
+  assert.equal(tag.split("gtag('config'").length - 1, 1);
+  assert.match(tag, /dangerouslySetInnerHTML=\{\{ __html: bootstrap \}\}/);
   for (const dir of ["app"]) {
     for (const entry of await readdir(new URL(`../${dir}/`, import.meta.url), { recursive: true })) {
       if (!/\.(?:ts|tsx)$/.test(entry)) continue;

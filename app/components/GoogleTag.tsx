@@ -5,9 +5,10 @@ import Script from "next/script";
 // measurement ID is configured in Google's own settings, never a second time here: a second
 // `config` for it would count every page view twice.
 //
-// It is rendered once, by the root layout, which stays mounted when a visitor moves between
-// pages; the container's own history listener counts those moves. The forwarding pages and the
-// 404 page the export writes by hand (scripts/export-github-pages.mjs) do not carry it.
+// It is rendered once, by the root layout every page shares. The site's links are plain links,
+// so each page is a full load that loads the tag once and sends one page view. The forwarding
+// pages and the 404 page the export writes by hand (scripts/export-github-pages.mjs) do not
+// carry it, so a forwarded visit is counted once, on the page it lands on.
 //
 // The site has no cookie banner or consent setting, so there is none for the tag to read. This
 // tag belongs to www.gamedayhuddle.com only; the platform at app.gamedayhuddle.com never loads it.
