@@ -8,7 +8,7 @@ import Script from "next/script";
 // It is rendered once, by the root layout every page shares. The site's links are plain links,
 // so each page is a full load that loads the tag once and sends one page view. The forwarding
 // pages and the 404 page the export writes by hand (scripts/export-github-pages.mjs) do not
-// carry it, so a forwarded visit is counted once, on the page it lands on.
+// carry it, so a forwarded visit is counted once, on the page it lands on, when that page is on this site.
 //
 // The site has no cookie banner or consent setting, so there is none for the tag to read. This
 // tag belongs to www.gamedayhuddle.com only; the platform at app.gamedayhuddle.com never loads it.
