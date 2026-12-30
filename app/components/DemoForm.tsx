@@ -163,7 +163,7 @@ export function DemoForm() {
           It didn&rsquo;t send. <a href={status.mailto}>Email it to us instead</a>.
         </p>
       ) : null}
-      <button className="button button-wide" type="submit" disabled={status.kind === "sending"}>
+      <button className="btn demo-submit" type="submit" disabled={status.kind === "sending"}>
         {status.kind === "sending" ? "Sending…" : "Submit"} <Icon name="arrow" strokeWidth={2.2} />
       </button>
     </form>
