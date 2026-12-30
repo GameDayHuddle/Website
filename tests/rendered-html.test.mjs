@@ -234,6 +234,36 @@ test("Book a Demo is still the working form, and every demo button leads to it",
   assert.match(form, /fetch\(DEMO_REQUEST_URL, \{\s*method: "POST",\s*headers: \{ "content-type": "application\/json" \},\s*body: JSON\.stringify\(request\),/);
 });
 
+// Doug, 30 Dec 2026: an accepted demo request is one GA4 `generate_lead` event with
+// `lead_type: "book_demo"` and nothing the visitor typed. It is sent from one place, after the
+// thanks message is shown, and never on load, on click, on a validation stop or on a failed send.
+test("an accepted demo request sends one generate_lead event, with nothing the visitor typed", async () => {
+  const form = await readFile(path.join(root, "app/components/DemoForm.tsx"), "utf8");
+  assert.match(form, /LEAD_EVENT = "generate_lead"/);
+  assert.match(form, /LEAD_TYPE = "book_demo"/);
+  // One call to the tag in the whole component, and its parameters are fixed words.
+  assert.equal(count(form, "gtag("), 1);
+  assert.match(form, /gtag\("event", LEAD_EVENT, \{ lead_type: LEAD_TYPE \}\);/);
+  assert.equal(count(form, "sendLeadEvent()"), 2); // its definition and its one use
+  assert.doesNotMatch(form, /dataLayer/);
+  // Its one use is the effect that follows an accepted request, guarded so it runs once.
+  assert.match(form, /const accepted = status\.kind === "sent" && status\.lead;\s*useEffect\(\(\) => \{\s*if \(!accepted \|\| leadSent\.current\) return;\s*leadSent\.current = true;\s*sendLeadEvent\(\);\s*\}, \[accepted\]\);/);
+  // "sent" is set in one place: after the server's answer was checked, and never for the trap field.
+  assert.equal(count(form, 'kind: "sent", lead:'), 1);
+  assert.match(form, /if \(!response\.ok\) throw new Error\(`HTTP \$\{response\.status\}`\);[\s\S]{0,300}setStatus\(\{ kind: "sent", lead: request\.website === "" \}\);\s*\} catch \{\s*setStatus\(\{ kind: "failed"/);
+
+  // The published page says nothing of the event until the form's script runs, and the script
+  // that is published carries it once.
+  const html = await read("book-a-demo/index.html");
+  assert.doesNotMatch(html, /generate_lead/);
+  const chunks = [...html.matchAll(/(?:src|href)="(\/_next\/static\/chunks\/[^"]+\.js)"/g)].map((match) => match[1]);
+  let sends = 0;
+  for (const file of chunks) sends += count(await read(file.slice(1)), "generate_lead");
+  assert.equal(sends, 1);
+  // No other page carries it.
+  for (const page of designPages) assert.doesNotMatch(await read(page), /generate_lead/, page);
+});
+
 // Doug, 29 Dec 2026: the Google tag on every public marketing page, once. The container carries
 // the GA4 destination, and naming the measurement ID here as well would count every page view twice.
 test("the Google tag is on every page once, and the GA4 ID is never configured here", async () => {

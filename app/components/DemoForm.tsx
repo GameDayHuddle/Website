@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { DEMO_EMAIL, DEMO_REQUEST_URL } from "./links";
 import { sportNames } from "./sports";
@@ -34,7 +34,31 @@ type DemoRequest = {
   website: string;
 };
 
-type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "failed"; mailto: string };
+type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; lead: boolean } | { kind: "failed"; mailto: string };
+
+// Doug, 30 Dec 2026: a demo request the server accepted is counted in Google Analytics as one
+// `generate_lead` event (GA4's recommended name for a lead), through the Google tag the page
+// already loads (GoogleTag.tsx); no second tag and no second `config`.
+//
+// The event carries `lead_type: "book_demo"` and nothing else. Nothing the visitor typed (name,
+// email, organization, sports, state, phone, message) is ever passed to the tag. It is sent
+// only after the thanks message has replaced the form, so none of those fields is still on the
+// page for the tag's own form or user-data detection to read.
+//
+// The site has no cookie banner or consent setting (GoogleTag.tsx). The event goes through
+// `gtag`, so if Consent Mode is added later, the tag applies it to this event as to page views.
+export const LEAD_EVENT = "generate_lead";
+export const LEAD_TYPE = "book_demo";
+
+function sendLeadEvent() {
+  const gtag = (window as { gtag?: (...args: unknown[]) => void }).gtag;
+  if (typeof gtag !== "function") return; // The tag was blocked or never loaded: nothing to count.
+  try {
+    gtag("event", LEAD_EVENT, { lead_type: LEAD_TYPE });
+  } catch {
+    // Analytics must never break the thanks message.
+  }
+}
 
 function mailtoFor(request: DemoRequest) {
   const body = [
@@ -54,6 +78,16 @@ export function DemoForm() {
   const [picked, setPicked] = useState<string[]>([]);
   const [sportsMissing, setSportsMissing] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  // One lead event for one page load, whatever renders or re-runs the effect below.
+  const leadSent = useRef(false);
+
+  // Runs after the thanks message is on the page, which only an accepted request shows.
+  const accepted = status.kind === "sent" && status.lead;
+  useEffect(() => {
+    if (!accepted || leadSent.current) return;
+    leadSent.current = true;
+    sendLeadEvent();
+  }, [accepted]);
 
   function toggle(sport: string) {
     setSportsMissing(false);
@@ -87,7 +121,9 @@ export function DemoForm() {
         body: JSON.stringify(request),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      setStatus({ kind: "sent" });
+      // The server answers a filled trap field (a bot) with success and sends nothing (platform
+      // docs/demo-request.md DR-5), so that is not a lead.
+      setStatus({ kind: "sent", lead: request.website === "" });
     } catch {
       setStatus({ kind: "failed", mailto: mailtoFor(request) });
     }
