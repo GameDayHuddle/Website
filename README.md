@@ -1,73 +1,70 @@
 # GameDay Huddle website
 
-The marketing site at **www.gamedayhuddle.com** for GameDay Huddle — registration, team
-messaging, fundraising and in-house leagues for youth sports clubs of any sport, run from the
-phone. One page, published to GitHub Pages.
-
-**No price figure goes on this site** — not on the page, and not in this public repository's
-code, docs or commit messages. That is Doug's ruling of 4 October 2026: the price could change.
-The pricing section says what the store listings say — free for families, no subscription or
-paid add-on, no fee on fundraising — and asks clubs to get in touch for their price.
-`tests/rendered-html.test.mjs` guards it.
+The marketing site at **www.gamedayhuddle.com**, published to GitHub Pages.
 
 The platform itself lives at **app.gamedayhuddle.com** (the `GameDayHuddle/Platform` repository).
 This site only links to it: Sign In, Support, the privacy policy, the terms and account deletion
 are all the platform's own pages. Keeping the two apart keeps this site's scripts off the origin
 where parents pay and enter children's details.
 
+## The redesign (29 December 2026)
+
+The public pages are the approved redesign Doug handed over on 29 December 2026: 24 pages
+(home, platform and its six pages, sports and its twelve pages, features, pricing, resources).
+The handoff is kept as `site/CLAUDE_HANDOFF.md`. Its rule is that the design is published exactly
+as approved: no change to its words, prices, pictures or navigation.
+
+- `site/build.py` and `site/seo_content.py` are the design's own source, unchanged. `build.py`
+  writes the 24 pages as plain HTML into `site/dist/`. Python 3, standard library only.
+- `site/dist/assets/` holds the design's stylesheet, script, logo and pictures, unchanged.
+- `site/SOURCE_SHA256SUMS.txt` lists the approved files' checksums. The tests rebuild the pages
+  and compare, so a change to the design shows up as a failed test. When Doug approves a new
+  version of the design, replace the files in `site/` and this list together.
+
+The pages name their prices, as the design does. That replaces the earlier rulings that kept
+price figures off this site (4 October 2026) and then allowed a single one (14 November 2026).
+
+`scripts/export-github-pages.mjs` adds what the design does not carry:
+
+1. **The Google tag** (below), put into every page after `build.py` has written it.
+2. **Book a Demo** at `/book-a-demo/`. It is the one page the app in `app/` still renders,
+   because its form posts to the platform's server (`DEMO_REQUEST_URL` in
+   `app/components/links.ts`), which emails Doug. The page wears the design's stylesheet, header
+   and footer (`app/components/SiteChrome.tsx`); only the form's own styles are in `app/demo.css`.
+3. **The old addresses.** GitHub Pages cannot send a 301 redirect of its own, so each retired
+   address (`/about`, `/demo`, `/download`, `/signup`, `/contact`, `/login`, `/account`, `/admin`,
+   `/privacy`, `/terms`) is a small page that sends the browser on at once and names the new
+   address as its canonical. `/pricing` is answered by `pricing.html` itself. `/sports/` and
+   `/platform/` forward to their overview pages.
+4. **Search.** The export runs `build.py` in its public form (`GDH_PUBLIC_SITE=1`), so pages say
+   `index,follow` and `robots.txt` names the sitemap. Book a Demo is added to the sitemap, and
+   its title, description and canonical are moved into its `<head>`.
+
+The old one-page site (25 October to 29 December 2026) is in git history.
+
 ## The Google tag (29 December 2026)
 
-Every page loads the Google tag `GTM-PPFV9WSC` once, from the root layout
-(`app/components/GoogleTag.tsx`), so page views reach the site's GA4 Web stream. The GA4
-destination is set inside that container, in Google's settings, and is never configured a second
-time in this code. The site has no cookie banner or consent setting. The tag is this site's only;
-the platform at app.gamedayhuddle.com does not load it.
-
-## What changed on 12 November 2026
-
-The site follows the platform's all-youth-sports release (Doug's pivot of 30 October 2026). It
-now sells registration, team messaging, fundraising and in-house leagues for any youth sport,
-run from the phone, and shows the all-sports logo (the cheering child on the shield).
-
-- Gone from the page: the football and cheer framing, document management, equipment, and the
-  coaching tools. The coaching layer is cancelled, so nothing is shown as coming soon. Cheer's
-  own workflows and jamboree are later releases and are left off the page.
-- New on the page: the sports list (the app's catalogue, plus Other), in-house leagues (teams by
-  hand, auto-balance or live draft; games, a season schedule made in one go, scores and
-  standings) and running the club (roles,
-  the setup checklist, season admin, reports).
-- The pictures no longer show amounts of money, so no currency appears anywhere on the page; the
-  tests check it.
-- `scripts/build-brand.mjs` now copies the badge and icons from the Platform repository and
-  draws the share card (`public/og.png`) from the logo's master.
-
-## What changed on 25 October 2026
-
-The site used to sell the retired Android tablet coaching app — APK downloads, sign-up, an
-account portal and Stripe subscriptions. All of that is gone (it is in git history). The old
-addresses (`/download`, `/signup`, `/demo`, `/about`, `/contact`, `/login`, `/account`, `/admin`,
-`/privacy`, `/terms`) now forward somewhere true; see `scripts/export-github-pages.mjs`.
-
-The colours are the platform's own (`docs/design/visual-style.md` in the Platform repository):
-navy `#06193d`, the bright orange `#f45d0a` as a fill with bold white labels of at least 18.66px,
-`#c05000` for orange words on white. Headings are Archivo, body text Inter, both self-hosted
-from `@fontsource-variable`.
+Every page loads the Google tag `GTM-PPFV9WSC` once, so page views reach the site's GA4 Web
+stream. The ID is in `app/components/GoogleTag.tsx`: the app's root layout renders it on Book a
+Demo, and the export reads the same ID and writes Google's snippet into the head of the design's
+24 pages. The GA4 destination is set inside that container, in Google's settings, and is never
+configured a second time in this code. The forwarding pages and the 404 page carry no tag. The
+site has no cookie banner or consent setting. The tag is this site's only; the platform at
+app.gamedayhuddle.com does not load it.
 
 ## Local development
 
-Requires Node.js 22.13 or newer.
+Requires Node.js 22.13 or newer and Python 3.
 
 ```bash
 npm install
-npm run dev
-```
-
-The local site opens at `http://localhost:3000`. To see exactly what GitHub Pages will serve:
-
-```bash
 npm run export:pages
 npm run preview:pages
 ```
+
+`export:pages` writes exactly what GitHub Pages will serve into `pages-out/`, and
+`preview:pages` serves it at `http://127.0.0.1:4173`. `npm run dev` runs only the app, so it
+shows Book a Demo without the design's stylesheet; use the preview to see the site.
 
 ## Validation
 
@@ -76,10 +73,15 @@ npm test
 npm run lint
 ```
 
+`npm test` exports the site and then checks `pages-out/`: the design is the approved one byte
+for byte, every page can be indexed, every link resolves, the Google tag is on each page once,
+Book a Demo is the working form, and the old addresses forward.
+
 ## Hosting
 
-Every push to `main` builds the static export (`npm run export:pages`) and deploys it to GitHub
-Pages (`.github/workflows/pages.yml`), on the custom domain `www.gamedayhuddle.com`.
+Every push to `main` builds the export (`npm run export:pages`) and deploys it to GitHub Pages
+(`.github/workflows/pages.yml`), on the custom domain `www.gamedayhuddle.com`. To roll back,
+revert the merge on `main`; the push republishes the previous site.
 
 The Cloudflare worker, D1 schema and `drizzle/` migrations are the toolchain the site was first
-generated with; the build still runs through them, but nothing on the page uses a database.
+generated with; the build still runs through them, but nothing on the site uses a database.

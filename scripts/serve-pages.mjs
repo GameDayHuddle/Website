@@ -1,4 +1,4 @@
-import { readFile, stat } from "node:fs/promises";
+﻿import { readFile, stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,6 +11,8 @@ const mimeTypes = new Map([
   [".js", "text/javascript; charset=utf-8"],
   [".json", "application/json; charset=utf-8"],
   [".png", "image/png"],
+  [".jpg", "image/jpeg"],
+  [".webp", "image/webp"],
   [".svg", "image/svg+xml"],
   [".xml", "application/xml; charset=utf-8"],
   [".txt", "text/plain; charset=utf-8"],
@@ -22,7 +24,8 @@ async function resolveFile(urlPath) {
   const direct = path.resolve(root, decodedPath);
   if (!direct.startsWith(root)) return null;
 
-  for (const candidate of [direct, path.join(direct, "index.html")]) {
+  // GitHub Pages also answers /pricing with pricing.html.
+  for (const candidate of [direct, `.html`, path.join(direct, "index.html")]) {
     try {
       if ((await stat(candidate)).isFile()) return candidate;
     } catch {

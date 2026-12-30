@@ -1,0 +1,37 @@
+/* The Book a Demo form. Everything else on the page (header, hero, footer, buttons, colours)
+   comes from the redesign's own stylesheet, /assets/style.css, whose variables these rules use. */
+
+.skip-link { position: fixed; z-index: 1000; top: 12px; left: 12px; transform: translateY(-160%); background: var(--navy); color: #fff; padding: 12px 18px; border-radius: 7px; font-weight: 700; }
+.skip-link:focus { transform: translateY(0); }
+
+.demo-form { display: grid; gap: 22px; max-width: 860px; margin: 0 auto; padding: 36px; background: #fff; border: 1px solid var(--line); border-radius: 15px; box-shadow: 0 18px 45px #071b3512; }
+.demo-form .icon { width: 20px; height: 20px; flex-shrink: 0; }
+.demo-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.demo-field { display: grid; gap: 8px; }
+.demo-field > span, .demo-sports legend { color: var(--ink); font-size: 1rem; font-weight: 700; }
+.demo-field input, .demo-field select, .demo-field textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #b2bfce; border-radius: 7px; background: #fff; color: var(--ink); font: inherit; font-size: 1rem; }
+.demo-field textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
+.demo-field input:focus, .demo-field select:focus, .demo-field textarea:focus { outline: 2px solid var(--orange); outline-offset: 1px; border-color: var(--orange); }
+.demo-sports { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.demo-sports legend { padding: 0; margin-bottom: 12px; }
+.demo-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.demo-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid #b2bfce; border-radius: 99px; background: #fff; color: var(--ink); font-size: 1rem; font-weight: 700; cursor: pointer; user-select: none; }
+.demo-chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.demo-chip .icon { width: 16px; height: 16px; }
+.demo-chip:hover { border-color: var(--navy); }
+.demo-chip.is-on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.demo-chip:focus-within { outline: 2px solid var(--orange); outline-offset: 2px; }
+.demo-error { color: #b42318; font-size: 1rem; font-weight: 600; }
+.demo-error a { color: inherit; text-decoration: underline; }
+.demo-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.demo-submit { width: 100%; gap: 10px; min-height: 54px; font-size: 1.05rem; }
+.demo-submit:disabled { opacity: .7; cursor: progress; transform: none; }
+.demo-sent { justify-items: start; gap: 18px; padding: 48px 36px; }
+.demo-sent h2 { font-size: 1.9rem; }
+.icon-circle { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--orange); color: #fff; }
+.demo-form .icon-circle .icon { width: 30px; height: 30px; }
+
+@media (max-width: 640px) {
+  .demo-row { grid-template-columns: minmax(0, 1fr); }
+  .demo-form { padding: 24px 18px; }
+}

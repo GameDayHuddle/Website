@@ -1,5 +1,5 @@
-// The platform's catalogue, in the order the app's sport picker shows it, then Other. The home
-// page lists it and the Book a Demo form offers it to pick from.
+// The platform's catalogue, in the order the app's sport picker shows it, then Other. The
+// Book a Demo form offers it to pick from.
 export const sportNames = [
   "Baseball",
   "Basketball",

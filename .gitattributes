@@ -1,0 +1,3 @@
+# The approved design's files are checked byte for byte (site/SOURCE_SHA256SUMS.txt), so git must
+# never rewrite their line endings.
+site/** -text
