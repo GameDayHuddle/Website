@@ -33,8 +33,8 @@ price figures off this site (4 October 2026) and then allowed a single one (14 N
    and footer (`app/components/SiteChrome.tsx`); only the form's own styles are in `app/demo.css`.
 3. **The old addresses.** GitHub Pages cannot send a 301 redirect of its own, so each retired
    address (`/about`, `/demo`, `/download`, `/signup`, `/contact`, `/login`, `/account`, `/admin`,
-   `/privacy`, `/terms`) is a small page that sends the browser on at once and names the new
-   address as its canonical. `/pricing` is answered by `pricing.html` itself. `/sports/` and
+   `/privacy`, `/terms`, `/pricing/`) is a small page that sends the browser on at once and names the new
+   address as its canonical. `/sports/` and
    `/platform/` forward to their overview pages.
 4. **Search.** The export runs `build.py` in its public form (`GDH_PUBLIC_SITE=1`), so pages say
    `index,follow` and `robots.txt` names the sitemap. Book a Demo is added to the sitemap, and

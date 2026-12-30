@@ -25,9 +25,11 @@ const app = "https://app.gamedayhuddle.com";
 // each one is a small page that sends the browser on at once (a zero-second refresh, which
 // search engines read as a permanent move) and names the new address as its canonical.
 //
-// The first block is the tablet coaching app's, retired with it on 25 Oct 2026. /pricing left
-// this list on 29 Dec 2026: GitHub Pages serves pricing.html at /pricing by itself.
+// The first block is the tablet coaching app's, retired with it on 25 Oct 2026.
 const retired = [
+  // The old site answered /pricing/ (with the slash), and GitHub Pages serves pricing.html at
+  // /pricing only without it, so the slash form needs its own forward.
+  ["/pricing", "/pricing.html"],
   ["/about", "/"],
   ["/demo", "/book-a-demo/"],
   ["/download", "/"],

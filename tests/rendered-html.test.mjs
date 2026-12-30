@@ -282,7 +282,7 @@ test("every address the site used to have still leads somewhere true", async () 
     about: "/", demo: "/book-a-demo/", download: "/", signup: "/", contact: "/book-a-demo/", admin: "/",
     login: "https://app.gamedayhuddle.com", account: "https://app.gamedayhuddle.com",
     privacy: "https://app.gamedayhuddle.com/privacy", terms: "https://app.gamedayhuddle.com/terms",
-    sports: "/sports.html", platform: "/platform.html",
+    sports: "/sports.html", platform: "/platform.html", pricing: "/pricing.html",
   };
   for (const [from, to] of Object.entries(forwards)) {
     const html = await read(`${from}/index.html`);
@@ -291,10 +291,8 @@ test("every address the site used to have still leads somewhere true", async () 
     assert.match(html, /<meta name="robots" content="noindex">/, from);
   }
   // The two addresses search engines hold for the old site are still pages: / and /book-a-demo.
-  // /pricing is answered by pricing.html itself, so no folder of that name may shadow it.
   assert.ok(await exists("index.html"));
   assert.ok(await exists("book-a-demo/index.html"));
-  assert.ok(!(await exists("pricing/index.html")));
 });
 
 test("the pricing is the approved pricing, and the calculator uses it", async () => {

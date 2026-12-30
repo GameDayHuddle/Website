@@ -25,7 +25,7 @@ async function resolveFile(urlPath) {
   if (!direct.startsWith(root)) return null;
 
   // GitHub Pages also answers /pricing with pricing.html.
-  for (const candidate of [direct, `.html`, path.join(direct, "index.html")]) {
+  for (const candidate of [direct, `${direct}.html`, path.join(direct, "index.html")]) {
     try {
       if ((await stat(candidate)).isFile()) return candidate;
     } catch {
