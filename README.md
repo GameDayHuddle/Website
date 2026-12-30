@@ -52,6 +52,22 @@ configured a second time in this code. The forwarding pages and the 404 page car
 site has no cookie banner or consent setting. The tag is this site's only; the platform at
 app.gamedayhuddle.com does not load it.
 
+## Demo requests in Google Analytics (30 December 2026)
+
+When the platform's server accepts a demo request, Book a Demo sends one GA4 event through the
+same Google tag: `generate_lead` with `lead_type: "book_demo"`. The code is in
+`app/components/DemoForm.tsx`.
+
+- It is sent once, after the thanks message has replaced the form. It is not sent on page load,
+  on a click of Submit, when the form stops for a missing field, when the send fails, or for a
+  request the hidden trap field marks as a bot.
+- It carries no name, email, phone number, organization, sport, state or message.
+- The tag's own `form_start` and `form_submit` events (GA4 enhanced measurement) are separate.
+  `form_submit` fires on every press of Submit, so it is not a count of accepted requests.
+- To count it as a conversion, mark `generate_lead` as a key event in the GA4 property
+  (Admin, Data display, Events). To split leads by kind in reports, register `lead_type` as an
+  event-scoped custom dimension (Admin, Data display, Custom definitions).
+
 ## Local development
 
 Requires Node.js 22.13 or newer and Python 3.
