@@ -15,6 +15,14 @@ This site only links to it: Sign In, Support, the privacy policy, the terms and 
 are all the platform's own pages. Keeping the two apart keeps this site's scripts off the origin
 where parents pay and enter children's details.
 
+## The Google tag (29 December 2026)
+
+Every page loads the Google tag `GTM-PPFV9WSC` once, from the root layout
+(`app/components/GoogleTag.tsx`), so page views reach the site's GA4 Web stream. The GA4
+destination is set inside that container, in Google's settings, and is never configured a second
+time in this code. The site has no cookie banner or consent setting. The tag is this site's only;
+the platform at app.gamedayhuddle.com does not load it.
+
 ## What changed on 12 November 2026
 
 The site follows the platform's all-youth-sports release (Doug's pivot of 30 October 2026). It

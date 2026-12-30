@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/inter";
 import "./globals.css";
+import { GoogleTag } from "./components/GoogleTag";
 
 export const viewport: Viewport = {
   themeColor: "#06193d",
@@ -41,5 +42,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to content</a><div id="main-content">{children}</div></body></html>;
+  return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to content</a><div id="main-content">{children}</div><GoogleTag /></body></html>;
 }

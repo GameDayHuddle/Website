@@ -295,6 +295,32 @@ test("the white-on-orange rule holds: bright-orange fills carry bold labels of a
   assert.match(css, /--orange-text: #c05000;/);
 });
 
+// Doug, 29 Dec 2026: the Google tag on every public marketing page, once. The root layout renders
+// it, so each page asks for the one container; the GA4 destination is set in the container, and
+// naming the measurement ID here as well would count every page view twice.
+test("the Google tag is on every page once, from the root layout, and the GA4 ID is never configured here", async () => {
+  const loader = "https://www.googletagmanager.com/gtag/js?id=GTM-PPFV9WSC";
+  for (const path of ["/", "/book-a-demo"]) {
+    const html = await (await render(path)).text();
+    const preloads = html.match(/<link[^>]*rel="preload"[^>]*>/g)?.filter((link) => link.includes(loader)) ?? [];
+    assert.equal(preloads.length, 1, path);
+    assert.doesNotMatch(html, /gtm\.js\?id=/, path);
+    assert.doesNotMatch(html, /G-VFF4LEDMT5/, path);
+  }
+  const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  assert.equal(layout.split("<GoogleTag />").length - 1, 1);
+  for (const dir of ["app"]) {
+    for (const entry of await readdir(new URL(`../${dir}/`, import.meta.url), { recursive: true })) {
+      if (!/\.(?:ts|tsx)$/.test(entry)) continue;
+      const source = await readFile(new URL(`../${dir}/${entry}`, import.meta.url), "utf8");
+      const file = entry.replaceAll("\\", "/");
+      if (file !== "layout.tsx") assert.doesNotMatch(source, /<GoogleTag \/>/, file);
+      if (file !== "components/GoogleTag.tsx") assert.doesNotMatch(source, /googletagmanager|GTM-[A-Z0-9]+/, file);
+      assert.doesNotMatch(source, /gtag\('config', 'G-|["'`]G-[A-Z0-9]{6,}["'`]/, file);
+    }
+  }
+});
+
 const pngSize = async (file) => {
   const bytes = await readFile(new URL(`../public/${file}`, import.meta.url));
   return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
