@@ -51,3 +51,17 @@
 /* Unique sport descriptions support visitors researching club and league software. */
 .seo-sport-intro{max-width:850px;margin:auto}.seo-sport-intro h2{font-size:clamp(1.75rem,3.3vw,2.55rem)}.seo-sport-intro p{margin:18px 0 8px;font-size:1.06rem;line-height:1.75}.seo-sport-list{display:grid;grid-template-columns:1fr 1fr;gap:11px 24px}.seo-sport-list li{font-size:.94rem}.brand img{flex-shrink:0}
 @media(max-width:600px){.seo-sport-list{grid-template-columns:1fr}}
+
+/* 29 Dec 2026 (Doug, "Make the arrow on the website like this"): on desktop, Platform and Sports
+   are light grey buttons with a drawn chevron. While a menu is open its button is light orange
+   and the chevron points up. Below 961px the menus do not open, so the links stay plain. */
+@media(min-width:961px){
+ .navlinks .dropdown>a{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border-radius:10px;background:#eef1f6;white-space:nowrap;transition:background .15s}
+ .navlinks .dropdown>a:not(.active):hover{color:var(--ink)}
+ .navlinks .dropdown>a:after{content:"";font-size:0;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+ .navlinks .dropdown:hover>a,.navlinks .dropdown:focus-within>a{background:#fde3d6}
+ .navlinks .dropdown:hover>a:after,.navlinks .dropdown:focus-within>a:after{transform:translateY(2px) rotate(-135deg)}
+ .navlinks .dropdown:before{content:"";position:absolute;left:0;right:0;top:100%;height:9px}
+ .navlinks .drop{margin-top:8px;border-radius:12px}
+}
+@media(min-width:961px) and (max-width:1100px){.navlinks .dropdown>a{padding:6px 9px;gap:7px}}
