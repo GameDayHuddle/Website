@@ -62,8 +62,9 @@ same Google tag: `generate_lead` with `lead_type: "book_demo"`. The code is in
   on a click of Submit, when the form stops for a missing field, when the send fails, or for a
   request the hidden trap field marks as a bot.
 - It carries no name, email, phone number, organization, sport, state or message.
-- The tag's own `form_start` and `form_submit` events (GA4 enhanced measurement) are separate.
-  `form_submit` fires on every press of Submit, so it is not a count of accepted requests.
+- The tag's own `form_start` event (GA4 enhanced measurement) is separate: it says a visitor
+  began to fill the form in, not that a request was accepted. In testing the tag sent no
+  `form_submit` for this form. Count leads by `generate_lead` only.
 - To count it as a conversion, mark `generate_lead` as a key event in the GA4 property
   (Admin, Data display, Events). To split leads by kind in reports, register `lead_type` as an
   event-scoped custom dimension (Admin, Data display, Custom definitions).
